@@ -146,3 +146,15 @@ summary { cursor: pointer; font-size: 13px; color: var(--accent); }
 .spec-table td:first-child { color: var(--ink); white-space: nowrap; }
 details > .model:first-of-type { margin-top: 18px; }
 @media(max-width:650px) { .sidebar nav a.sub { padding-left: 0; margin-top: 0; } }
+
+/* Step-by-step calculations (FRC page) */
+details.calc { border: 1px solid var(--line); border-radius: 3px; padding: 14px 18px; margin-block: 18px 26px; background: white; }
+details.calc[open] { padding-bottom: 20px; }
+details.calc summary { font-size: 13px; }
+.calc .given { font-size: 13px; color: var(--muted); margin: 16px 0 6px; padding: 12px 14px; background: var(--surface); border-radius: 3px; }
+.calc .given b { color: var(--ink); font-weight: 500; }
+.calc ol { margin: 14px 0 0; padding-left: 22px; }
+.calc ol li { margin-bottom: 14px; }
+.calc .equation { font-size: 16px; line-height: 1.7; padding-block: 2px; color: var(--ink); white-space: nowrap; }
+.calc .answer { color: var(--accent); }
+.calc p { font-size: 14px; }
