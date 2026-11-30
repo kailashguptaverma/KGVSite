@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Electrical and mechanical leadership across two competition seasons, with ownership of the 2023 laterator design.">
+    <meta name="description" content="Two seasons on FRC Team 254: assembly and wiring lead on the 2022 World Champion robot, then technical director, laterator design owner, and assembly and wiring lead on 2023's Breakdown.">
     <meta name="theme-color" content="#f7f5f0">
     <title>FRC Team 254 | Kailash Gupta-Verma</title>
     <link rel="stylesheet" href="../project-pages.css">
@@ -18,406 +18,414 @@
     <main id="main" class="wrap">
         <header class="project-intro">
             <a class="back-link" href="../index.html#work">← All projects</a>
-            <p class="eyebrow">Competition robotics · 2022 &amp; 2023</p>
+            <p class="eyebrow">Competition robotics · 2022 &amp; 2023 · The Cheesy Poofs</p>
             <h1>FRC Team 254</h1>
-            <p class="lead">Electrical and mechanical leadership across two competition seasons, with ownership of the 2023 laterator design.</p>
+            <p class="lead">Two seasons on one of FIRST’s most demanding teams. In 2022 I led assembly and wiring on Sideways, our World Championship robot. In 2023 I was technical director, owned the design of Breakdown’s three-stage carbon-fiber laterator, and led assembly and wiring again.</p>
         </header>
         <dl class="project-facts">
-<div><dt>Role</dt><dd>Electrical Lead · Mechanical Lead (2022)</dd>
+<div><dt>Role</dt><dd>2022: Assembly &amp; Wiring Lead<br>2023: Technical Director · Laterator Design Owner · Assembly &amp; Wiring Lead</dd>
 </div>
-<div><dt>Context / status</dt><dd>2022: World Champion · 2023: #1 worldwide by OPR</dd>
+<div><dt>Context / status</dt><dd>2022: FIRST World Champions<br>2023: #1 robot worldwide by OPR</dd>
 </div>
-<div><dt>Tools &amp; methods</dt><dd>Mechanical design · Robot CAD · Electrical integration · Subsystem ownership · Competition support</dd>
+<div><dt>Tools &amp; methods</dt><dd>SolidWorks · Mechanism sizing (motor curves, ratios, load cases) · Carbon-fiber structures · Belt/cascade rigging · Wire harnessing &amp; CAN layout · Failure analysis · Design review</dd>
 </div></dl>
-        
+
         <div class="project-layout">
-            <aside class="sidebar"><nav aria-label="On this page"><a href="#overview">01 / Overview</a><a href="#contribution">02 / My contribution</a><a href="#process">03 / Design & development</a><a href="#results">04 / Results & next steps</a></nav></aside>
+            <aside class="sidebar"><nav aria-label="On this page">
+                <a href="#overview">01 / Overview</a>
+                <a href="#contribution">02 / My roles</a>
+                <a href="#process">03 / Design &amp; development</a>
+                <a class="sub" href="#strategy-detail">Game → requirements</a>
+                <a class="sub" href="#sideways-detail">2022 · Sideways</a>
+                <a class="sub" href="#wiring-2022">2022 · Wiring</a>
+                <a class="sub" href="#breakdown-detail">2023 · Architecture</a>
+                <a class="sub" href="#laterator-detail">Laterator design</a>
+                <a class="sub" href="#laterator-calcs">Laterator calcs</a>
+                <a class="sub" href="#laterator-failure">Failure &amp; redesign</a>
+                <a class="sub" href="#subsystems-2023">Other subsystems</a>
+                <a class="sub" href="#electrical-2023">2023 · Electrical</a>
+                <a class="sub" href="#td-detail">Technical director</a>
+                <a class="sub" href="#gallery-detail">Photos</a>
+                <a href="#results">04 / Results &amp; lessons</a>
+            </nav></aside>
             <div class="project-story">
+
+<!-- ============================== 01 OVERVIEW ============================== -->
 <section id="overview" class="project-section">
 <p class="section-number">01</p>
 <h2>Overview</h2>
-<p>Team 254 built Sideways for the 2022 Rapid React season and Breakdown for 2023 Charged Up. Sideways collected and shot cargo and climbed at endgame; Breakdown manipulated cones and cubes using an elevator, laterator, and gripper.</p>
-<p>I worked across mechanical design and electrical integration, with responsibility for the 2023 laterator and substantial contributions to the overall robot CAD.</p>
+<p>Team 254 builds one robot each season in roughly eight weeks, then keeps improving it through a competition season that ends at the FIRST Championship. I was on the team for two of those seasons. <strong>Sideways</strong> (2022, <em>Rapid React</em>) collected and shot cargo from a turret and climbed to the traversal rung. <strong>Breakdown</strong> (2023, <em>Charged Up</em>) placed cones and cubes on a three-level grid using a vertical elevator, a tilted three-stage laterator, and an articulating roller claw.</p>
+<p>This page goes past the spec sheet. It covers how each requirement came from game strategy, how I sized and checked mechanisms against motor curves, how the laterator failed on the practice robot and what we changed, and how wiring was planned on a robot whose weight margin was a tenth of a pound.</p>
+
+<div class="requirements">
+<article><strong>124.9 lb</strong><span>Sideways at Worlds, against a 125 lb limit. Every wiring and assembly choice had to fit that budget.</span></article>
+<article><strong>49.875″ in 0.18 s</strong><span>Laterator travel and free-speed move time: one Falcon 500, 3.75:1, a three-stage cascade.</span></article>
+<article><strong>3 carbon-fiber stages</strong><span>The laterator rode on PEEK rollers and was cantilevered off the elevator, so its mass set the robot’s stiffness and tipping behavior.</span></article>
+<article><strong>#1 by OPR</strong><span>Breakdown’s worldwide OPR ranking in 2023. In 2022 the team won the FIRST Championship.</span></article>
+</div>
+<p class="small-note">OPR (offensive power rating) is a statistical estimate of a robot’s scoring contribution. It is separate from event results. All results on this page are team achievements. My own responsibilities are listed separately below.</p>
 </section>
+
+<!-- ============================== 02 CONTRIBUTION ============================== -->
 <section id="contribution" class="project-section">
 <p class="section-number">02</p>
-<h2>My contribution</h2><ul class="work-list"><li><strong>2022:</strong> Electrical and mechanical lead, contributing to build, assembly, integration, and competition preparation.</li><li><strong>2023:</strong> Laterator design owner and electrical lead, with extensive work on CAD and the overall mechanical design.</li><li><strong>Across both seasons:</strong> Hands-on fabrication, troubleshooting, maintenance, and coordination between mechanical and electrical systems.</li></ul>
+<h2>My roles</h2>
+
+<div class="contribution"><span>01</span><div>
+<h3>2022 · Assembly &amp; Wiring Lead</h3>
+<p>I owned the path from finished CAD and machined parts to a robot that runs, then kept it running through the season. That meant planning electrical layout in the drivebase CAD and reviewing every subsystem’s CAD for wire routing before release. When routing would fail, I asked for design changes such as printed mounts, extra zip-tie features, and polycarbonate guards. I also built and maintained the harnesses, including the turret’s bidirectional energy chain, and handled pit repairs at events.</p>
+</div></div>
+
+<div class="contribution"><span>02</span><div>
+<h3>2023 · Laterator Design Owner</h3>
+<p>I designed the laterator: the horizontal, three-stage, belt-driven cascade that carries the roller claw out from the elevator. I chose the architecture (cascade over continuous), the structure (1″ square carbon-fiber tube on PEEK rollers), the gearbox ratio, the belt tensioning, and the energy-chain routing. When it broke on the practice robot, I ran the failure analysis and led the redesign.</p>
+</div></div>
+
+<div class="contribution"><span>03</span><div>
+<h3>2023 · Technical Director</h3>
+<p>I coordinated the technical work across subsystems. That included integration between the elevator, laterator, claw, floor intake, and forks; running design reviews; and tracking the weight and CG budget. I didn’t design the intakes, the forks, or the elevator myself. My job was to make sure those mechanisms and the laterator fit and worked together on one robot. Because I owned both a mechanism and the wiring, I usually knew early when one subsystem’s change would affect another.</p>
+</div></div>
+
+<div class="contribution"><span>04</span><div>
+<h3>2023 · Assembly &amp; Wiring Lead (again)</h3>
+<p>I led the build and harnessing of Breakdown. This covered the CAN interconnect boards at each swerve module and before each superstructure motor, three Igus energy chains (elevator, laterator, floor intake), hall-effect sensors wired into Falcon limit inputs, and battery and main-power hardware. I also put in a lot of shop hours keeping the practice and competition robots in step.</p>
+</div></div>
 </section>
+
+<!-- ============================== 03 DESIGN & DEVELOPMENT ============================== -->
 <section id="process" class="project-section">
 <p class="section-number">03</p>
-<h2>Design & development</h2>
+<h2>Design &amp; development</h2>
+
+<!-- ---------- Strategy -> requirements ---------- -->
+<div class="technical-topic" id="strategy-detail">
+<h3 class="topic-title">Game analysis → robot requirements</h3>
+<p>254 writes the robot requirements before anyone opens CAD. Each season starts by asking how to earn the most ranking points in qualifications and how to win in playoffs. The answers become numeric targets. Those targets drove the design decisions in both seasons.</p>
+
+<div class="table-scroll"><table class="spec-table">
+<thead><tr><th>Strategy insight</th><th>Requirement it produced</th><th>Where it shows up</th></tr></thead>
+<tbody>
+<tr><td>2022: 5+ auto cargo drops the Cargo RP threshold from 20 to 18</td><td>Score 18–20+ cargo alone; reliable 5-ball auto</td><td>Two full-width intakes, 2-ball serializer, turret</td></tr>
+<tr><td>2022: traversal = 15 of 16 hangar RP points</td><td>Climb to traversal in &lt;10 s, in a narrow footprint</td><td>Elevator + reaction arm + passive stinger</td></tr>
+<tr><td>2022: defense is beaten by avoiding it</td><td>Shoot from anywhere within 15 ft, while moving; 2 balls in &lt;1.5 s; &gt;90% accuracy</td><td>±120° turret, adjustable hood, swerve (254’s first ever)</td></tr>
+<tr><td>2022: low bar blocks the hangar</td><td>Fit under the low rung; low CG for high-accel maneuvers</td><td>Non-pocketed 1/8″ bellypan, battery on centerline</td></tr>
+<tr><td>2023: Links RP = 5 links; Charge Station RP = 26 pts</td><td>Score 3–4 links alone; preload + 1 + balance in auto</td><td>Fast elevator/laterator, auto-align</td></tr>
+<tr><td>2023: substation cycles are the most repeatable</td><td>Intake from double substation at speed; “touch it, own it” on the floor</td><td>Articulating roller claw + springy-mode laterator</td></tr>
+<tr><td>2023: partners balance first, we arrive last</td><td>Climb onto an already-balanced bridge</td><td>Fork climber</td></tr>
+</tbody></table></div>
+<p>Writing requirements as numbers made design reviews faster. A proposal either met “two balls in 1.5 seconds” or “full travel in under half a second,” or it didn’t. That habit came with me to every later project.</p>
+</div>
+
+<!-- ---------- 2022 Sideways ---------- -->
 <div class="technical-topic" id="sideways-detail">
 <h3 class="topic-title">2022 · Sideways</h3>
-                    
+<p class="role-label">My role: Assembly &amp; Wiring Lead</p>
 
-                    
+<figure><a href="../images/frc/sideways-labeled.jpg" target="_blank" rel="noopener noreferrer"><img src="../images/frc/sideways-labeled.jpg" alt="Labeled render of Sideways showing drivebase, intakes, serializer, turret, shooter, elevator, and stinger" class="compact-image" loading="lazy"></a>
+<figcaption>Sideways, Team 254’s 2022 robot (render from the team’s technical binder). Click to enlarge.</figcaption></figure>
 
-                    <span class="role-label">
-                        My role: Electrical &amp; Mechanical Lead
-                    </span>
+<p>Sideways was 254’s first swerve robot after about 20 years of West Coast Drive. It used SDS MK4i modules, two over-the-bumper intakes, a color-sorting serializer, a turreted shooter with a hood, and a three-part climber. It weighed in at Worlds at 124.9 lb, a tenth of a pound under the limit. In assembly and wiring we felt that number constantly. Every zip-tie mount, connector, and length of wire had to justify its weight.</p>
 
-                    <p>
-                        Sideways combined swerve drive, two full-width
-                        intakes, a cargo serializer, a turreted shooter
-                        with an adjustable hood, and a traversal climbing
-                        mechanism. These systems supported a strategy
-                        centered on fast cargo cycles and a strong endgame.
-                    </p>
+<div class="table-scroll"><table class="spec-table">
+<thead><tr><th>Subsystem</th><th>Key hardware</th><th>Ratio / numbers</th></tr></thead>
+<tbody>
+<tr><td>Drivetrain</td><td>SDS MK4i, Falcon 500 drive + steer, extra bearings supporting Falcon shafts, 3/8″ spacer plates</td><td>L3 (6.12:1), 4″ wheel → 18 ft/s free</td></tr>
+<tr><td>Intakes ×2</td><td>Pneumatic four-bar (3/4″ bore, 2″ stroke), 1/4″ polycarb plates</td><td>3″ PC roller 2.4:1; 1″ Al roller 1.6:1; 1 Falcon</td></tr>
+<tr><td>Serializer</td><td>6″ grip-taped PC funnel wheels, bevel-geared, 1 Falcon/side</td><td>Wheels 6:1, rollers 3:1; 3 Banner beam breaks, 2 REV color sensors</td></tr>
+<tr><td>Turret</td><td>12″ ID thin-section bearing in clamp rings, 130T 10DP ring gear machined in house</td><td>45:1 from 1 Falcon; ±120°; 3 hall sensors</td></tr>
+<tr><td>Shooter</td><td>9″ billet flywheel + five 1.75″ printed back rollers, 2 Falcons</td><td>Flywheel 72:14 (5.14:1); rollers 1:1</td></tr>
+<tr><td>Hood</td><td>35° stroke, printed sector gear</td><td>16:52 belt × 14:42 gear × 14:510 sector ≈ 355:1</td></tr>
+<tr><td>Climber</td><td>Single-stage elevator on #25 chain, reaction arm, gas-spring stinger</td><td>41:1, 11 in/s; 500+ lb peak loads</td></tr>
+</tbody></table></div>
 
-                    <p>
-                        As an electrical and mechanical lead, I contributed
-                        across the build and integration process. My work
-                        connected mechanical hardware with the electrical
-                        systems needed to operate it, alongside the ongoing
-                        assembly and troubleshooting that came with preparing
-                        the robot for competition.
-                    </p>
+<details><summary>Dig in: checking the 2022 numbers from first principles</summary>
+<p class="small-note">All checks use Falcon 500 free speed 6,380 RPM and stall torque 4.69 N·m. These are idealized free-speed values; real values are lower under load and current limits.</p>
+<div class="model"><h3>Drivetrain free speed</h3>
+<div class="equation">v = (6380 / 6.12) · π · 4 in / 60 ≈ 218 in/s ≈ 18.2 ft/s</div>
+<p>This matches the binder’s 18 ft/s. L3 was the fastest standard MK4i ratio. Fast cycles and escaping defense mattered more than pushing.</p></div>
+<div class="model"><h3>Intake surface speed vs. drive speed</h3>
+<div class="equation">v<sub>roller</sub> = (6380 / 2.4) · π · 3 in / 60 ≈ 418 in/s ≈ 34.8 ft/s ≈ 1.9 × v<sub>drive</sub></div>
+<p>The rule of thumb is about 2× drive speed. The roller has to pull the ball in faster than the robot can run into it, or the robot pushes cargo away instead of collecting it. That is what “touch it, own it” means in numbers.</p></div>
+<div class="model"><h3>Shooter: surface-matched, zero-backspin</h3>
+<div class="equation">flywheel: (6380 / 5.143) · π · 9 in ≈ 48.7 ft/s &nbsp; · &nbsp; back roller: 6380 · π · 1.75 in ≈ 48.7 ft/s</div>
+<div class="equation">9 in / 5.143 = 1.75 in &nbsp;→&nbsp; the diameter-to-ratio pairing is exact</div>
+<p>The flywheel and back rollers run on the same motors. The diameters and ratios were picked so both surfaces move at the same speed. The ball leaves with almost no spin, which cut down on bounce-outs from the hub. The binder also says the ratio was chosen to run the Falcons near peak power during spin-up. I like this example because one ratio choice handles both the physics and the motor.</p></div>
+<div class="model"><h3>Turret and hood response</h3>
+<div class="equation">turret: 6380 / 45 · 360° / 60 ≈ 850°/s → 240° sweep ≈ 0.28 s free</div>
+<div class="equation">hood: (52/16)(42/14)(510/14) ≈ 355:1 → ≈ 108°/s → 35° ≈ 0.32 s free</div>
+<p>The 130T ring with a 10T pinion gives 13:1 in the last stage, so about 3.46:1 is upstream. With most of the reduction in the last mesh, backlash at the turret stays small. The custom hex shaft was added for the same reason.</p></div>
+<div class="model"><h3>Climber elevator</h3>
+<div class="equation">6380 / 41 ≈ 156 RPM ≈ 2.59 rev/s; 11 in/s → ≈ 4.24 in/rev → ≈ 1.35″ PD (≈ 17T #25)</div>
+<p>The climb puts 500+ lb on the hooks when the reaction arm hits the truss and levels the robot. That load case set tube walls, the tensile strap, and the chain choice, not the motor.</p></div>
+</details>
 
-                    <div class="feature-grid">
-                        <article class="feature">
-                            <h3>Cargo intake and serialization</h3>
-                            <p>
-                                Dual intakes collected cargo and fed it
-                                into the serializer, which organized the
-                                flow toward the shooter.
-                            </p>
-                        </article>
+<div class="image-pair">
+<figure><a href="../images/frc/sideways-turret.jpg" target="_blank" rel="noopener noreferrer"><img src="../images/frc/sideways-turret.jpg" alt="Render of the Sideways turret ring gear and bearing structure" loading="lazy"></a><figcaption>Turret: 130T 10DP ring gear on a 12″ ID thin-section bearing.</figcaption></figure>
+<figure><a href="../images/frc/sideways-shooter.jpg" target="_blank" rel="noopener noreferrer"><img src="../images/frc/sideways-shooter.jpg" alt="Render of the Sideways shooter with flywheel and adjustable hood" loading="lazy"></a><figcaption>Shooter: surface-matched flywheel and back rollers.</figcaption></figure>
+</div>
 
-                        <article class="feature">
-                            <h3>Turreted shooter</h3>
-                            <p>
-                                The turret and adjustable hood allowed
-                                the scoring system to respond to changing
-                                robot positions.
-                            </p>
-                        </article>
+<div class="resource-links">
+<a class="button" href="https://media.team254.com/2022/10/8f2407a5-Team_254_Tech_Binder_2022.pdf" target="_blank" rel="noopener noreferrer">2022 technical binder ↗</a>
+<a class="button" href="https://www.chiefdelphi.com/t/team-254-presents-2022-recap-technical-binder-and-strategy-presentation/415951" target="_blank" rel="noopener noreferrer">2022 Chief Delphi Q&amp;A ↗</a>
+<a class="button" href="https://www.team254.com/first/2022/" target="_blank" rel="noopener noreferrer">Explore Sideways ↗</a>
+</div>
+</div>
 
-                        <article class="feature">
-                            <h3>Swerve drivetrain</h3>
-                            <p>
-                                Swerve drive supported maneuverability
-                                and efficient movement between tasks.
-                            </p>
-                        </article>
+<!-- ---------- 2022 wiring ---------- -->
+<div class="technical-topic" id="wiring-2022">
+<h3 class="topic-title">2022 · Wiring a robot with 0.1 lb of margin</h3>
+<p>On 254, the drivebase is the only part of the robot where wire management is fully designed in CAD up front. The superstructure changes too quickly for that. So the assembly and wiring team works in two modes: plan the electrical layout in detail in the drivebase, and review everything else for wiring problems before it is built.</p>
 
-                        <article class="feature">
-                            <h3>Traversal climber</h3>
-                            <p>
-                                The climber, reaction arm, and extending
-                                stinger worked together to reach the
-                                traversal rung.
-                            </p>
-                        </article>
-                    </div>
+<div class="sequence">
+<div><b>01</b><strong>Count &amp; place</strong><span>Build a simple wiring diagram to count motors and sensors against PDH, pneumatic hub, and VRM slots. Place the battery and main components in drivebase CAD with room for wires and fast pit access.</span></div>
+<div><b>02</b><strong>Review subsystem CAD</strong><span>Before release, review each mechanism for routing. Ask for printed mounts on delicate parts, extra extrusions so zip ties don’t slide, or thin polycarb shields between wires and gears.</span></div>
+<div><b>03</b><strong>Build &amp; maintain</strong><span>Default to zip-tie mounts, zip ties, and VHB to save weight. Harness for serviceability, then keep it working through practice and competition.</span></div>
+</div>
 
-                    
+<h3>The turret harness problem</h3>
+<p>Everything on the shooter rotated ±120° with the turret: two flywheel Falcons, the hood Falcon, and a Limelight. With a slip ring or a loose service loop, wires get pinched, chafed, or pulled out. We used a <strong>bidirectional Igus energy chain</strong> (“BIGUS”) with a constant-force-spring tensioner. It folds back past itself in either direction of rotation.</p>
+<ul>
+<li>We sketched the chain at neutral and at both ends of travel to find the tensioner location and the chain length.</li>
+<li>Before committing, we tested a cheap mock-up made of wood, foam, or paper to confirm the chain could back-bend past itself without binding.</li>
+<li>The turret’s flat top plate kept the chain’s path clear. It also kept the turret thin and stiff for shot accuracy.</li>
+</ul>
 
-                    <p>
-                        Being part of that season showed me how much
-                        competition performance depends on the preparation
-                        behind it: careful integration, testing, maintenance,
-                        and people willing to keep working through problems.
-                    </p>
+<h3>Sensing, power, and packaging</h3>
+<ul>
+<li><strong>Color sorting:</strong> two REV color sensors fed a Teensy 4.1. The Teensy put the red-to-blue ratio onto one PWM duty-cycle signal. The roboRIO read that signal with an interrupt and classified each ball as RED, BLUE, or NONE. Wrong-color balls were ejected through the shooter. Three Banner beam breaks tracked where balls were and counted them in and out.</li>
+<li><strong>Turret homing:</strong> three hall-effect sensors (WCP-0971) on the underside of the superstructure plate, triggered by magnets on the ring gear. They marked center and the soft stops.</li>
+<li><strong>Power &amp; air:</strong> REV Power, Pneumatic, and Radio hubs; an onboard compressor; two tanks; single-acting solenoids for the intakes and the stinger release.</li>
+<li><strong>Battery:</strong> mounted on the centerline for CG, held down by a 1/4″ aluminum plate on standoffs and two buckle straps to the bellypan. A printed ramp holds the Anderson connector and lets the battery slide out. The 1/8″ bellypan was left un-pocketed. It was barely stiff enough with the battery in the middle, and the extra weight sat low.</li>
+</ul>
+</div>
 
-                    <div class="resource-links">
-                        <a class="button" href="https://media.team254.com/2022/10/8f2407a5-Team_254_Tech_Binder_2022.pdf" target="_blank" rel="noopener noreferrer">
-                            2022 technical binder ↗
-                        </a>
-
-                        <a class="button" href="https://www.team254.com/first/2022/" target="_blank" rel="noopener noreferrer">
-                            Explore Sideways ↗
-                        </a>
-                    </div>
-                </div>
+<!-- ---------- 2023 Breakdown architecture ---------- -->
 <div class="technical-topic" id="breakdown-detail">
-<h3 class="topic-title">2023 · Breakdown</h3>
-                    
+<h3 class="topic-title">2023 · Breakdown architecture</h3>
+<p class="role-label">My roles: Technical Director · Laterator Design Owner · Assembly &amp; Wiring Lead</p>
 
-                    
+<figure><a href="../images/frc/breakdown-labeled.jpg" target="_blank" rel="noopener noreferrer"><img src="../images/frc/breakdown-labeled.jpg" alt="Labeled photo of Breakdown showing elevator, laterator, roller claw intake, forks, floor intake, and drivebase" class="compact-image" loading="lazy"></a>
+<figcaption>Breakdown, Team 254’s 2023 robot (from the team’s technical binder). Click to enlarge.</figcaption></figure>
 
-                    <span class="role-label">
-                        My role: Laterator Design Owner &amp; Electrical Lead
-                    </span>
+<p>Charged Up asked for cones and cubes placed at three heights and reaches. The two main options were a pivoting arm and an elevator with a horizontal extension. We chose a <strong>vertical elevator plus a laterator tilted up 15°</strong>.</p>
+<ul>
+<li><strong>Decoupled axes:</strong> height and reach are separate motors and separate closed loops. That is simpler to tune and makes scoring poses repeatable, which matters for auto-align.</li>
+<li><strong>Substation “slam”:</strong> the vertical elevator could drop the claw quickly onto the shelf and onto poles. Scoring a cone was a fast downward “dunk” with the rollers running in reverse.</li>
+<li><strong>Shared uprights:</strong> the fork climber’s carriage ran on the outside of the same elevator uprights, so one structure did two jobs.</li>
+<li><strong>The 15° tilt:</strong> it adds height at full extension for the high cone node without a taller elevator.</li>
+</ul>
+<p>The cost of this layout is a long cantilever. When the claw is out over the grid, everything behind it has to be stiff and light. That made the laterator the mechanism where weight and stiffness mattered most.</p>
+</div>
 
-                    <figure class="photo">
-                        <a href="../images/2023-robot.jpeg" target="_blank" rel="noopener noreferrer">
-                            <img src="../images/2023-robot.jpeg" alt="Team 254&#x27;s 2023 competition robot, Breakdown" loading="lazy">
-                        </a>
-
-                        <figcaption>
-                            Breakdown, Team 254’s 2023 robot.
-                            Click the photograph to enlarge.
-                        </figcaption>
-                    </figure>
-
-                    <p>
-                        Breakdown used a vertical elevator, an extending
-                        laterator, and a distal gripper to position cones
-                        and cubes for scoring. The robot also incorporated
-                        a ground intake, swerve drive, and deployable forks.
-                    </p>
-
-                    <p>
-                        In 2023, I owned the laterator design, served as
-                        electrical lead, and contributed extensively to
-                        the CAD and overall mechanical design of the robot.
-                        This gave me responsibility for a major mechanism
-                        while remaining closely involved with the systems
-                        around it.
-                    </p>
-
-                    <p>
-                        Our robot finished as the highest-ranked robot
-                        worldwide by OPR. That accomplishment reflected
-                        the combined work of the team across mechanisms,
-                        controls, driving, strategy, and competition support.
-                    </p>
-
-                    <p class="small-note">
-                        OPR is a statistical estimate of scoring
-                        contribution, distinct from championship results.
-                    </p>
-
-                    <div class="resource-links">
-                        <a class="button" href="https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf" target="_blank" rel="noopener noreferrer">
-                            2023 technical binder ↗
-                        </a>
-
-                        <a class="button" href="https://www.team254.com/first/2023/" target="_blank" rel="noopener noreferrer">
-                            Explore Breakdown ↗
-                        </a>
-                    </div>
-                </div>
+<!-- ---------- Laterator design ---------- -->
 <div class="technical-topic" id="laterator-detail">
-<h3 class="topic-title">Laterator design</h3>
-                    
+<h3 class="topic-title">Laterator design (my mechanism)</h3>
 
-                    
+<figure><a href="../images/frc/laterator-render.jpg" target="_blank" rel="noopener noreferrer"><img src="../images/frc/laterator-render.jpg" alt="CAD render of the three-stage carbon-fiber laterator with energy chain and roller claw mount" loading="lazy"></a>
+<figcaption>Laterator CAD: three moving stages of 1″ square carbon-fiber tube, cascade belts, and the Igus chain riding on the Stage 1 pulley.</figcaption></figure>
 
-                    <p>
-                        The laterator provided the robot’s extending reach,
-                        carrying the gripper outward from the elevator.
-                        Coordinating vertical positioning with horizontal
-                        extension allowed the robot to reach scoring
-                        locations while retaining a compact retracted pose.
-                    </p>
+<h3>Requirements</h3>
+<div class="requirements">
+<article><strong>~50″ reach</strong><span>Enough to reach the far high node from a compact retracted pose inside the frame.</span></article>
+<article><strong>Well under 1 s</strong><span>Full travel fast enough that reach never limits a cycle.</span></article>
+<article><strong>Stiff at every pose</strong><span>Low tip deflection and sway at full extension and at mid-reach (feeder and mid node).</span></article>
+<article><strong>As light as possible</strong><span>Every pound at the tip costs elevator current, sway, and tipping margin.</span></article>
+</div>
 
-                    <figure class="schematic">
-                        <svg viewbox="0 0 720 250" role="img" aria-labelledby="diagram-title diagram-description">
+<h3>Decision 1: cascade, not continuous rigging</h3>
+<figure class="schematic">
+<svg viewBox="0 0 720 270" role="img" aria-labelledby="cascade-title cascade-desc">
+<title id="cascade-title">Cascade laterator kinematics</title>
+<desc id="cascade-desc">Three moving stages nested on a fixed base. Stage 1 moves at speed v, stage 2 at 2v and stage 3 at 3v relative to the base. An energy chain runs from the base to stage 2 and its rolling loop moves at speed v with stage 1.</desc>
+<rect x="20" y="30" width="34" height="210" fill="#d8d9ce"></rect>
+<text x="12" y="22" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64695f">Elevator carriage</text>
+<rect x="54" y="180" width="290" height="22" fill="#252923"></rect>
+<rect x="134" y="152" width="290" height="22" fill="#3d443a"></rect>
+<rect x="214" y="124" width="290" height="22" fill="#5a6156"></rect>
+<rect x="294" y="96" width="290" height="22" fill="#7b8276"></rect>
+<path d="M584 107 L612 86 L632 86 M584 107 L612 128 L632 128" fill="none" stroke="#ad4628" stroke-width="6" stroke-linecap="round"></path>
+<g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#64695f">
+<text x="60" y="222">Stage 0 (fixed)</text>
+<text x="352" y="196">Stage 1 → v</text>
+<text x="432" y="168">Stage 2 → 2v</text>
+<text x="512" y="140">Stage 3 → 3v</text>
+<text x="596" y="160">Claw</text>
+</g>
+<path d="M140 150 C 120 150, 110 130, 140 128 L 214 128" fill="none" stroke="#ad4628" stroke-width="3" stroke-dasharray="5 4"></path>
+<text x="70" y="118" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ad4628">Igus loop moves at v</text>
+<path d="M54 250 H 640 M632 244 L640 250 L632 256" fill="none" stroke="#64695f" stroke-width="1.5"></path>
+<text x="250" y="266" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64695f">49.875″ total = 3 × 16.625″ per stage</text>
+</svg>
+<figcaption>Simplified cascade kinematics. This is a functional diagram, not a dimensioned drawing. In a cascade, each stage moves relative to the one below it at the same speed, so absolute velocity and travel add up stage by stage.</figcaption>
+</figure>
+<p>Continuous rigging pulls only the last stage and lets the others follow. It moves less mass at intermediate positions. Cascade rigging drives each stage relative to the one below it. I chose cascade for three reasons:</p>
+<ul>
+<li><strong>Overlap at intermediate poses:</strong> in a cascade, all stages extend together, so at half extension every joint has the same, maximal overlap. Continuous rigging extends stages one at a time, which can leave a single joint barely overlapped. The mid node and the substation are both intermediate poses, and stiffness there was the key requirement.</li>
+<li><strong>The mass penalty was small:</strong> continuous rigging’s main advantage is lighter intermediate stages. With carbon-fiber stages on a nearly horizontal axis, there was little to save.</li>
+<li><strong>Timing belts make it simple:</strong> every idler stage has both pulleys on one tube, so center-to-center distance is fixed exactly and those belts need no tensioner. Only the driven first-stage belt has a tensioner. It carries the tolerance stack of several parts, so it gets a printed yoke and a 12 mm shaft pulled by a 1/4-20 screw off the Stage 0 plate.</li>
+</ul>
 
-                            <title id="diagram-title">
-                                Elevator and laterator concept
-                            </title>
+<h3>Decision 2: carbon fiber on PEEK rollers</h3>
+<div class="component-grid">
+<article><span>STRUCTURE</span><h3>1″ × 1″ carbon-fiber tube &amp; plate</h3><p>Very high stiffness-to-weight ratio for a cantilever. Billet end plugs and nut plates are bonded or slid in, so most fasteners don’t go through the composite.</p></article>
+<article><span>ROLLING ELEMENTS</span><h3>PEEK rollers on dowel pins</h3><p>3/8″ OD × 1/4″ ID PEEK on 1/4″ threaded dowel pins pressed into milled blocks. Much lighter than steel bearings, no lubricant needed, and wear-resistant all season.</p></article>
+<article><span>RETENTION</span><h3>Toleranced pin stick-out</h3><p>Each roller is held axially by an 8-32 BHCS. The pin’s stick-out is toleranced so tightening the screw clamps the pin, not the roller.</p></article>
+<article><span>WIRING</span><h3>Igus chain that “chases” Stage 1</h3><p>The chain runs from Stage 0 to Stage 2. Its rolling loop moves at half of Stage 2’s speed, which equals Stage 1’s speed. An oversized flange on the Stage 1 pulley holds up the loop, so it rides along without dragging on the tubes.</p></article>
+</div>
 
-                            <desc id="diagram-description">
-                                A simplified schematic shows an elevator
-                                providing vertical travel, a telescoping
-                                laterator extending outward, and a gripper
-                                at the end.
-                            </desc>
+<h3>Decision 3: one Falcon, no counterbalance</h3>
+<p>Each axis on Breakdown used one Falcon. A second motor is over a pound and adds wiring at the tip of a cantilever. The laterator sits close to horizontal, so gravity barely back-drives it and friction holds it in place. That means no counterbalance and no holding current. Speed was limited by stiffness and controllability, not motor power. The binder documents 1 Falcon 500 → 3.75:1 → 18T 5 mm HTD pulley.</p>
+</div>
 
-                            
-                            <rect x="55" y="190" width="215" height="25" rx="4" fill="#252923">
-                            </rect>
+<!-- ---------- Laterator calcs ---------- -->
+<div class="technical-topic" id="laterator-calcs">
+<h3 class="topic-title">Laterator calculations</h3>
+<p>A cascade trades force for speed. Each stage multiplies the speed of the one below it, so the end moves three times as fast as Stage 1, and the motor sees three times the force applied at the tip. That trade drove the gear ratio.</p>
 
-                            
-                            <rect x="110" y="35" width="14" height="155" fill="#17608c">
-                            </rect>
+<div class="model"><h3>1 · Pulley geometry</h3>
+<div class="equation">18T × 5 mm = 90 mm = 3.543 in per rev &nbsp;·&nbsp; PD = 1.128 in &nbsp;·&nbsp; r = 14.3 mm</div></div>
 
-                            <rect x="155" y="35" width="14" height="155" fill="#17608c">
-                            </rect>
+<div class="model"><h3>2 · Free speed at the claw</h3>
+<div class="equation">n = 6380 / 3.75 = 1,701 RPM = 28.4 rev/s</div>
+<div class="equation">v<sub>1</sub> = 28.4 × 3.543 ≈ 100 in/s &nbsp;→&nbsp; v<sub>claw</sub> = 3v<sub>1</sub> ≈ 301 in/s</div>
+<div class="equation">t<sub>free</sub> = 49.875 / 301 ≈ 0.166 s &nbsp;(binder: 0.18 s ≈ 92% of free speed)</div>
+<p>The binder’s 0.18 s is an idealized free-speed number with an efficiency factor. A real move also spends time accelerating, runs under a current limit, and has a motion profile tuned to avoid exciting sway. In practice the move takes longer, and stiffness sets the limit.</p></div>
 
-                            
-                            <rect x="96" y="80" width="88" height="45" rx="3" fill="#e5edf2" stroke="#17608c" stroke-width="2">
-                            </rect>
+<div class="model"><h3>3 · Force available at the claw</h3>
+<div class="equation">F<sub>stage 1, stall</sub> = (4.69 N·m × 3.75) / 0.0143 m ≈ 1,230 N</div>
+<div class="equation">F<sub>claw, stall</sub> = F<sub>1</sub> / 3 ≈ 410 N ≈ 92 lbf</div>
+<p>This is far more force than a horizontal axis needs. It leaves margin for friction and acceleration of the claw at a 40 A-class current limit. The sizing spreadsheet’s load case was deliberately conservative: a high assumed load to account for cascade friction and acceleration, then a 2× safety factor. When I explain this, I try to be clear about which numbers are design targets and which are physics.</p></div>
 
-                            
-                            <rect x="180" y="86" width="180" height="30" fill="#d8d9ce" stroke="#252923" stroke-width="2">
-                            </rect>
+<div class="model"><h3>4 · Rules of thumb I used for every gearbox</h3>
+<p>Aim for 0.25–1 s full-range time on most mechanisms. Keep steady current per motor under ~40 A, ideally much lower. Leave room to adjust the ratio after the build by changing pulley or gear tooth counts in steps of two.</p></div>
 
-                            <rect x="310" y="91" width="155" height="20" fill="#e5edf2" stroke="#17608c" stroke-width="2">
-                            </rect>
+<details><summary>Dig in: cross-checking the elevator the laterator rides on</summary>
+<div class="model"><h3>Elevator speed</h3>
+<div class="equation">24T × 5 mm = 4.724 in/rev &nbsp;·&nbsp; 6380 / 4.64 = 1,375 RPM → 108 in/s free</div>
+<div class="equation">41.5 in / 108 in/s ≈ 0.38 s free &nbsp;(binder: 0.4 s)</div></div>
+<div class="model"><h3>Holding current tells you the moving mass</h3>
+<div class="equation">k<sub>t</sub> = 4.69 / 257 A ≈ 0.0183 N·m/A</div>
+<div class="equation">16 A × 0.0183 × 4.64 / 0.0191 m ≈ 71 N ≈ 16 lbf supported (ideal)</div>
+<p>With no counterbalance, the elevator drew about 16 A to hold position for the whole match. Working backward gives roughly the weight of the carriage, laterator, and claw, with friction helping. It is a useful sanity check on the mass estimate, and it shows why laterator weight mattered: every pound at the tip adds current that the elevator draws for all 150 seconds.</p></div>
+<div class="model"><h3>Fork climber</h3>
+<div class="equation">6380 / 14.6 ≈ 437 RPM on a 1″ drum → 22.9 in/s rope; 1:2 block-and-tackle → ≈ 11.4 in/s carriage</div>
+<div class="equation">6.75″ / 11.4 ≈ 0.59 s free (binder: 1 s under load)</div>
+<p>Around week 6 we added about 31 lb of steel ballast. The fork gearbox had been sized for an ~85 lb robot, so we re-rigged from a direct pull to a 1:2 block-and-tackle. That doubled the pull-down force without a new gearbox. It’s a good example of a system-level change (ballast for CG) that required a mechanism change elsewhere.</p></div>
+</details>
+</div>
 
-                            <rect x="420" y="96" width="135" height="10" fill="#17608c">
-                            </rect>
+<!-- ---------- Laterator failure ---------- -->
+<div class="technical-topic" id="laterator-failure">
+<h3 class="topic-title">Failure on the practice robot &amp; redesign</h3>
+<figure><a href="../images/brokenLat.png" target="_blank" rel="noopener noreferrer"><img src="../images/brokenLat.png" alt="The carbon-fiber laterator folded and broken on the practice field after coming down onto a scoring peg" loading="lazy"></a>
+<figcaption>The practice-robot laterator after it came down onto a scoring peg. Its stages are folded and the carbon-fiber tubes cracked at the bolt holes.</figcaption></figure>
 
-                            
-                            <path d="M555 101 L578 82 L595 82
-                                   M555 101 L578 120 L595 120" fill="none" stroke="#ad4628" stroke-width="7" stroke-linecap="round">
-                            </path>
+<p>The laterator was designed for bending loads from the claw’s weight and from acceleration. It was not designed for being driven down onto a peg. That happened on the practice field, and the original 1″ square, 0.04″-wall carbon-fiber tubes failed. The failure analysis showed the weak points were the joints and contact points, not the tube walls:</p>
 
-                            
-                            <path d="M72 65 V157
-                                   M66 73 L72 65 L78 73
-                                   M66 149 L72 157 L78 149" fill="none" stroke="#64695f" stroke-width="2">
-                            </path>
+<div class="lesson-grid">
+<div><span>ROOT CAUSE 1</span><h3>Holes in composite</h3><p>Through-holes for fasteners cut fibers and concentrate stress. Cracks started at bolt holes, and the holes wallowed out under cyclic load.</p></div>
+<div><span>ROOT CAUSE 2</span><h3>Point loads at rollers</h3><p>Small PEEK rollers put the reaction force into a small area of a thin wall at the highest-moment points, right at the stage overlaps.</p></div>
+<div><span>ROOT CAUSE 3</span><h3>Wall thickness for impact</h3><p>0.04″ wall was fine for the nominal bending case but had little margin for an impact load across the tube.</p></div>
+<div><span>OBSERVATION</span><h3>Material grade mattered</h3><p>Replacement tubes were standard-modulus carbon fiber. On the mixed practice robot, standard modulus seemed tougher than high modulus, likely because it is more ductile.</p></div>
+</div>
 
-                            
-                            <path d="M210 145 H535
-                                   M527 139 L535 145 L527 151" fill="none" stroke="#64695f" stroke-width="2">
-                            </path>
+<h3>What we changed</h3>
+<ul>
+<li><strong>Aluminum sleeves inside every carbon-fiber tube:</strong> 1″ OD × 0.03″-wall aluminum round tube slid into the square tubes, which were laid up on a 1″ mandrel. The sleeve gives a ductile backup load path. Even with cracked square tubes, the laterator still drove.</li>
+<li><strong>Teflon pads at the highest-load contacts:</strong> these spread the reaction force over a larger area than the PEEK rollers alone.</li>
+<li><strong>Fewer holes through composite:</strong> fasteners thread into billet end plugs, or into 1/8″ aluminum 8-32 nut plates slid into the tube during assembly, instead of passing through the wall.</li>
+<li><strong>Stiffer carriage interface:</strong> a thicker side-tapped top plate and an extra round-tube standoff tie the 3/16″ carriage sideplates together.</li>
+</ul>
 
-                            <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#64695f">
-                                <text x="90" y="25">Elevator</text>
-                                <text x="290" y="65">Laterator</text>
-                                <text x="557" y="157">Gripper</text>
-                                <text x="290" y="175">Extending reach</text>
-                            </g>
-                        </svg>
+<details><summary>Dig in: what I would do differently on a clean sheet</summary>
+<ul>
+<li><strong>No holes in composite at all.</strong> Cut tubes to length and bond on end fittings (epoxy with glass microbeads for bondline control) so loads go in through shear over a large area.</li>
+<li><strong>More bushing contact.</strong> Double the rollers axially or put two side by side, so reaction forces spread out.</li>
+<li><strong>Thicker walls for horizontal duty,</strong> around 0.060″. For a horizontal cantilever that will get hit, the weight cost is small compared with the robustness gained.</li>
+<li><strong>Shorten the cantilever.</strong> A forward-biased elevator would roughly halve the reach needed for high-node poses. Because deflection scales with L³, that is a much larger stiffness gain than any material change. Stiffness limited alignment speed all season, especially in auto, and the robot swayed under turning and strafing accelerations even without static side loads.</li>
+</ul>
+</details>
+<p>The biggest lesson for me: choosing a high-performance material is the easy part. Joint design, how load gets into the material, and the impact cases nobody put in the load spreadsheet decide whether a lightweight mechanism survives.</p>
+</div>
 
-                        <figcaption>
-                            Simplified functional schematic—not a
-                            dimensioned drawing or exact CAD representation.
-                        </figcaption>
-                    </figure>
+<!-- ---------- Other 2023 subsystems ---------- -->
+<div class="technical-topic" id="subsystems-2023">
+<h3 class="topic-title">The rest of Breakdown (what the laterator had to integrate with)</h3>
+<div class="table-scroll"><table class="spec-table">
+<thead><tr><th>Subsystem</th><th>Key hardware</th><th>Ratio / numbers</th></tr></thead>
+<tbody>
+<tr><td>Drivetrain</td><td>SDS MK4i, 26″×26″ frame, pocketed 1/8″ Al pan + 2 × 15.5 lb steel pans</td><td>L3, 4″ nitrile tread → 18 ft/s</td></tr>
+<tr><td>Elevator</td><td>2×1×1/16″ uprights, A-frame, 3/16″ carriage, double-stacked bearings</td><td>1 Falcon, 4.64:1, 24T HTD → 41.5″ in 0.4 s</td></tr>
+<tr><td>Laterator</td><td>3-stage CF cascade, PEEK rollers, tilted 15°</td><td>1 Falcon, 3.75:1, 18T HTD → 49.875″ in 0.18 s</td></tr>
+<tr><td>Roller claw</td><td>3″ flex wheels + 2″ Fairlane roller, articulating over-center arms, mounted 16° down</td><td>1 Falcon, 3.5:1, 18T HTD; Banner retroreflective sensor</td></tr>
+<tr><td>Floor intake</td><td>1.25″ PC roller, rack-and-pinion extension on Teflon-taped printed blocks, 8 lb total</td><td>Roller 12:18 → ≈ 23 ft/s surface; extension 3.3:1 → 10T 10DP</td></tr>
+<tr><td>Forks</td><td>CF rods on billet blocks, surgical-tubing deploy, Dyneema pull-down</td><td>1 Falcon, 14.6:1, 1″ drum, 1:2 → 6.75″ in ~1 s</td></tr>
+</tbody></table></div>
+<p>Robot weight was 115 lb without battery or bumpers, including about 31 lb of steel ballast. The robot itself, without ballast, came to 84 lb. We added ballast low because a tall elevator with an extending claw tips easily when it accelerates. This is also why a light laterator mattered so much: weight at the top of the robot raises the CG, while weight in the bellypan lowers it.</p>
+</div>
 
-                    <h3>My design responsibility</h3>
+<!-- ---------- 2023 electrical ---------- -->
+<div class="technical-topic" id="electrical-2023">
+<h3 class="topic-title">2023 · Electrical integration</h3>
+<p>Breakdown had three extending axes: the elevator, the laterator, and the floor intake. Each carried moving motors and sensors, and wiring them reliably was most of the electrical work.</p>
+<div class="component-grid">
+<article><span>CAN</span><h3>Interconnect boards as break points</h3><p>CTR CAN connector boards next to each swerve module and before the elevator, laterator, and roller claw. Motors can be swapped without re-soldering, a subsystem can be unplugged as a unit, and prototypes can join the bus quickly. A damaged board is a quick swap.</p></article>
+<article><span>MOTION</span><h3>Three Igus energy chains</h3><p>E045-series chains on the elevator carriage side, the laterator (chasing Stage 1), and the floor intake. Wires never hang free across a moving joint.</p></article>
+<article><span>SENSORS</span><h3>Hall effects for zeroing</h3><p>Hall sensors zero the elevator (bottom of travel), forks (fully climbed), laterator (on the elevator carriage), and floor intake. They are wired into the Falcons’ limit-switch inputs, with 5 V from the VRM and grounds tied to a common VRM ground.</p></article>
+<article><span>POWER</span><h3>Battery &amp; main power</h3><p>Battery on the centerline; 4 AWG copper with SB50 connectors; a printed Onyx mount with a 1/4″ aluminum cage, two buckle straps, and a thumbscrew. The pocketed bellypan made zip-tie routing much easier than 2022’s solid pan.</p></article>
+</div>
+</div>
 
-                    <p>
-                        Owning the laterator meant thinking beyond the
-                        nominal extended and retracted positions. I worked
-                        through the mechanism’s CAD, packaging, and interfaces
-                        while considering how it connected to the elevator,
-                        gripper, and complete robot.
-                    </p>
+<!-- ---------- Technical director ---------- -->
+<div class="technical-topic" id="td-detail">
+<h3 class="topic-title">Technical director: making system-level calls</h3>
+<p>As technical director, my job was to keep five mechanisms working as one robot. Most of the hard decisions were trade-offs between subsystems, not within one.</p>
 
-                    <p>
-                        The design needed to balance reach, stiffness, mass,
-                        and assembly complexity. Because the gripper sits
-                        at the end of the extension, its mass and loading
-                        affect the behavior of the entire mechanism.
-                    </p>
+<figure><a href="../images/frc/intake-prototypes.jpg" target="_blank" rel="noopener noreferrer"><img src="../images/frc/intake-prototypes.jpg" alt="Renders of four intake prototypes: 2-roller claw, 2-roller floor intake, pinchy claw, and articulating roller claw" class="compact-image" loading="lazy"></a>
+<figcaption>Intake prototypes from the 2023 binder, designed and prototyped by the intake group. The pinchy claw was the main intake from early February to early March. The articulating roller claw replaced it.</figcaption></figure>
 
-                    <ul class="work-list">
-                        <li>
-                            <strong>CAD &amp; mechanical interfaces</strong>
-                            <span>
-                                Developing the mechanism within the overall
-                                assembly and accounting for neighboring
-                                structures, travel, and mounting locations.
-                            </span>
-                        </li>
+<ul class="work-list">
+<li><strong>Integrating a changing end effector.</strong> <span>I didn’t design or prototype the intakes. But the claw rides at the tip of my laterator, so every intake change was a laterator load case. The team moved from the pinchy claw to the articulating roller claw in early March. The pinchy claw’s scoop wasn’t durable, it deformed on inflated cubes, and its profile got in the way of floor deployment. The roller claw intakes off-center, at almost any height, and very quickly from the double substation, but it is heavier and more complex. For me, that meant rechecking tip mass, sway, and elevator holding current, and re-routing the claw’s motor and sensor wiring through the laterator’s energy chain. As the intake group took weight out over later redesigns, the laterator had more margin.</span></li>
+<li><strong>Weight vs. CG.</strong> <span>A light superstructure and 31 lb of steel in the bellypan are the same decision seen from two sides. Keeping the laterator and claw light is what made room for ballast where it helps.</span></li>
+<li><strong>Change propagation.</strong> <span>Adding ballast meant re-rigging the forks to 1:2. Stiffness problems in the laterator showed up as auto-align time. A new sensor meant a new harness through a moving chain. Owning both a mechanism and the wiring made these connections easy for me to spot early.</span></li>
+<li><strong>Saying no.</strong> <span>We decided not to pursue tipped-cone pickup. Substation cycles were faster and more repeatable, and handling tipped cones would have cost CG and speed. Knowing what not to build was an important part of the job.</span></li>
+<li><strong>Design reviews with numbers.</strong> <span>Every mechanism review checked the numeric requirement, the motor and ratio sizing, the weight, the wiring path, and how it would be serviced in the pit.</span></li>
+</ul>
+</div>
 
-                        <li>
-                            <strong>Extension &amp; packaging</strong>
-                            <span>
-                                Balancing useful reach with the space
-                                available when the mechanism retracts.
-                            </span>
-                        </li>
-
-                        <li>
-                            <strong>Structure &amp; moving mass</strong>
-                            <span>
-                                Considering the relationship between
-                                stiffness, weight, and the loads carried
-                                by an extended mechanism.
-                            </span>
-                        </li>
-
-                        <li>
-                            <strong>Build &amp; integration</strong>
-                            <span>
-                                Working through the practical differences
-                                between an assembly in CAD and hardware
-                                that needs to move reliably on a robot.
-                            </span>
-                        </li>
-                    </ul>
-
-                    <h3>Structural development</h3>
-
-                    <p>
-                        The team’s published technical discussion describes
-                        a three-stage laterator using carbon-fiber tubes
-                        and lightweight rolling bushings. It also documents
-                        structural challenges and reinforcement changes
-                        during the season.
-                    </p>
-
-                    <p>
-                        That development process reinforced an important
-                        lesson for me: selecting lightweight materials
-                        is only part of the problem. Joint details, contact
-                        loads, assembly methods, and unexpected impacts
-                        also determine how well a mechanism survives.
-                    </p>
-                </div>
-<div class="technical-topic" id="electrical-detail">
-<h3 class="topic-title">Electrical integration</h3>
-                    
-
-                    
-
-                    <p>
-                        Electrical leadership was a major part of my
-                        contribution across both seasons. Working on both
-                        mechanical and electrical systems gave me a broader
-                        view of the robot: a mechanism’s design affects
-                        where its wiring can run, how components can be
-                        accessed, and how easily the assembly can be
-                        maintained.
-                    </p>
-
-                    <p>
-                        I contributed substantial time to the physical
-                        build and integration process, working with the
-                        team to connect mechanical development with the
-                        electrical implementation. In 2023, I combined
-                        that role with laterator ownership and significant
-                        contributions to the overall robot CAD.
-                    </p>
-
-                    
-
-                    <p>
-                        These seasons helped me understand why electrical
-                        access, moving connections, and serviceability
-                        need attention while the mechanical design is
-                        still taking shape.
-                    </p>
-                </div>
+<!-- ---------- Gallery ---------- -->
 <div class="technical-topic" id="gallery-detail">
 <h3 class="topic-title">Build and competition photos</h3>
-                    
-
-                    
-
-                    <p>
-                        Competition was the visible part of a much larger
-                        effort. The workshop and event work—building,
-                        checking, adjusting, and getting ready to run
-                        again—was where I spent much of my time.
-                    </p>
-
-                    <div class="gallery">
-                        <figure>
-                            <a href="../images/champs-working-robot.jpg" target="_blank" rel="noopener noreferrer">
-                                <img src="../images/champs-working-robot.jpg" alt="Working with the team on the robot at Championships" loading="lazy">
-                            </a>
-
-                            <figcaption>
-                                Working on the robot at Championships.
-                            </figcaption>
-                        </figure>
-
-                        <figure>
-                            <a href="../images/svr-working-robot.JPG" target="_blank" rel="noopener noreferrer">
-                                <img src="../images/svr-working-robot.JPG" alt="Working with the team on the robot at Silicon Valley Regional" loading="lazy">
-                            </a>
-
-                            <figcaption>
-                                Robot work at Silicon Valley Regional.
-                            </figcaption>
-                        </figure>
-                    </div>
-                </div>
+<p>Matches are short. Most of the engineering happened in the shop and the pit: building, checking, fixing, and getting the robot ready for the next match.</p>
+<div class="gallery">
+<figure><a href="../images/champs-working-robot.jpg" target="_blank" rel="noopener noreferrer"><img src="../images/champs-working-robot.jpg" alt="Working with the team on the robot at Championships" loading="lazy"></a><figcaption>Working on the robot at Championships.</figcaption></figure>
+<figure><a href="../images/svr-working-robot.JPG" target="_blank" rel="noopener noreferrer"><img src="../images/svr-working-robot.JPG" alt="Working with the team on the robot at Silicon Valley Regional" loading="lazy"></a><figcaption>Robot work at Silicon Valley Regional.</figcaption></figure>
+</div>
+<div class="resource-links">
+<a class="button" href="https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf" target="_blank" rel="noopener noreferrer">2023 technical binder ↗</a>
+<a class="button" href="https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167" target="_blank" rel="noopener noreferrer">2023 Chief Delphi Q&amp;A ↗</a>
+<a class="button" href="https://github.com/Team254/FRC-2023-Public" target="_blank" rel="noopener noreferrer">2023 robot code ↗</a>
+<a class="button" href="https://www.team254.com/first/2023/" target="_blank" rel="noopener noreferrer">Explore Breakdown ↗</a>
+</div>
+</div>
 </section>
+
+<!-- ============================== 04 RESULTS ============================== -->
 <section id="results" class="project-section">
 <p class="section-number">04</p>
-<h2>Results & next steps</h2>
-<p>Team 254 won the 2022 FIRST World Championship. In 2023, Breakdown ranked first worldwide by OPR, a statistical estimate of scoring contribution. Both were team achievements.</p>
-<p>My contributions included electrical leadership in both seasons, mechanical leadership in 2022, and laterator ownership and substantial overall CAD work in 2023.</p>
+<h2>Results &amp; lessons</h2>
+<p>Team 254 won the 2022 FIRST World Championship with Sideways. In 2023, Breakdown ranked first worldwide by OPR. Both were team results. My part was assembly and wiring in both seasons, plus technical direction and laterator design in 2023.</p>
+
+<div class="lesson-grid">
+<div><span>LESSON 01</span><h3>Turn strategy into numbers first</h3><p>“Two balls in 1.5 s” and “full reach in under a quarter second” settle arguments that opinions can’t.</p></div>
+<div><span>LESSON 02</span><h3>Check every number from first principles</h3><p>Ratio, pulley, and motor curve give speed and force in a few lines. Holding current gives moving mass. Discrepancies point to bad assumptions.</p></div>
+<div><span>LESSON 03</span><h3>Joints fail before materials</h3><p>The laterator broke at bolt holes and roller contacts, not in the tube walls. Design how load gets into the part, not just the part.</p></div>
+<div><span>LESSON 04</span><h3>Wiring is a design input</h3><p>Moving axes, serviceability, and connector break points have to be settled while the CAD is still changing, not after.</p></div>
+<div><span>LESSON 05</span><h3>Stiffness is a controls problem too</h3><p>A compliant cantilever limits how fast software can safely move it. L³ scaling makes geometry the strongest fix.</p></div>
+<div><span>LESSON 06</span><h3>Mock it up before you machine it</h3><p>The turret’s energy chain was tested on a wood-and-foam mock-up before any real parts were made. A cheap model catches binding and clearance problems that CAD misses.</p></div>
+</div>
+
+<div class="source-note"><p class="progress-label">SOURCES</p><p>Specifications come from Team 254’s public 2022 and 2023 technical binders and the team’s Chief Delphi Q&amp;A threads. First-principles checks are my own idealized calculations using published Falcon 500 motor data (6,380 RPM free, 4.69 N·m stall, 257 A stall).</p></div>
 </section>
 </div>
         </div>
